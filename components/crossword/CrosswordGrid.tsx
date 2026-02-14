@@ -1,94 +1,137 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import type { Grid, ActiveCell } from "@/types/crossword";
-import { CrosswordCell } from "./CrosswordCell";
+import { useRef, useEffect } from 'react';
+import { CellData, CellPosition, Direction } from '@/types/crossword';
+import { CrosswordCell } from './CrosswordCell';
 
 interface CrosswordGridProps {
-  grid: Grid;
-  activeCell: ActiveCell | null;
-  activeCells: ActiveCell[];
+  grid: CellData[][];
+  userGrid: (string | null)[][];
+  activeCell: CellPosition | null;
+  activeClueNum: number | null | undefined;
+  activeDirection: Direction;
+  revealedCells: Set<string>;
+  checkedCells: Map<string, boolean>;
   onCellClick: (row: number, col: number) => void;
-  onLetterInput: (letter: string) => void;
-  onBackspace: () => void;
-  onArrowKey: (direction: "up" | "down" | "left" | "right") => void;
+  onKeyDown: (key: string) => void;
 }
 
 export function CrosswordGrid({
   grid,
+  userGrid,
   activeCell,
-  activeCells,
+  activeClueNum,
+  activeDirection,
+  revealedCells,
+  checkedCells,
   onCellClick,
-  onLetterInput,
-  onBackspace,
-  onArrowKey,
+  onKeyDown,
 }: CrosswordGridProps) {
-  const gridRef = useRef<HTMLDivElement>(null);
+  const hiddenInputRef = useRef<HTMLInputElement>(null);
 
-  // Focus the grid when it mounts or when active cell changes
+  // Focus hidden input when a cell is clicked
   useEffect(() => {
-    if (gridRef.current) {
-      gridRef.current.focus();
+    if (activeCell && hiddenInputRef.current) {
+      hiddenInputRef.current.focus();
     }
   }, [activeCell]);
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    // Handle arrow keys
-    if (e.key === "ArrowUp") {
-      e.preventDefault();
-      onArrowKey("up");
-    } else if (e.key === "ArrowDown") {
-      e.preventDefault();
-      onArrowKey("down");
-    } else if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      onArrowKey("left");
-    } else if (e.key === "ArrowRight") {
-      e.preventDefault();
-      onArrowKey("right");
-    }
-    // Handle backspace
-    else if (e.key === "Backspace") {
-      e.preventDefault();
-      onBackspace();
-    }
-    // Handle letter input
-    else if (e.key.length === 1 && /^[a-zA-Z]$/.test(e.key)) {
-      e.preventDefault();
-      onLetterInput(e.key);
-    }
+  // Get highlighted cells (same word as active cell)
+  const getHighlightedCells = (): Set<string> => {
+    const highlighted = new Set<string>();
+    if (!activeCell || activeClueNum === null) return highlighted;
+
+    grid.forEach((row, r) => {
+      row.forEach((cell, c) => {
+        const clueNum = activeDirection === 'across' ? cell.acrossClueNum : cell.downClueNum;
+        if (clueNum === activeClueNum) {
+          highlighted.add(`${r},${c}`);
+        }
+      });
+    });
+
+    return highlighted;
   };
 
-  const isCellActive = (row: number, col: number): boolean => {
-    return activeCell?.row === row && activeCell?.col === col;
+  const highlightedCells = getHighlightedCells();
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    e.preventDefault();
+
+    // Handle Tab with shift
+    if (e.key === 'Tab') {
+      onKeyDown(e.key);
+      return;
+    }
+
+    onKeyDown(e.key);
   };
 
-  const isCellHighlighted = (row: number, col: number): boolean => {
-    return activeCells.some((cell) => cell.row === row && cell.col === col);
+  const handleInput = (e: React.FormEvent<HTMLInputElement>) => {
+    const input = e.currentTarget;
+    const value = input.value.toUpperCase();
+
+    if (value && /^[A-Z]$/.test(value)) {
+      onKeyDown(value);
+    }
+
+    // Clear input for next character
+    input.value = '';
+  };
+
+  const handleCellClick = (row: number, col: number) => {
+    onCellClick(row, col);
+    // Focus hidden input to trigger mobile keyboard
+    if (hiddenInputRef.current) {
+      hiddenInputRef.current.focus();
+    }
   };
 
   return (
-    <div
-      ref={gridRef}
-      className="crossword-grid"
-      tabIndex={0}
-      onKeyDown={handleKeyDown}
-    >
-      {grid.map((row, rowIndex) => (
-        <div key={rowIndex} className="crossword-grid__row">
-          {row.map((cell, colIndex) => (
-            <CrosswordCell
-              key={`${rowIndex}-${colIndex}`}
-              cell={cell}
-              row={rowIndex}
-              col={colIndex}
-              isActive={isCellActive(rowIndex, colIndex)}
-              isHighlighted={isCellHighlighted(rowIndex, colIndex)}
-              onClick={onCellClick}
-            />
-          ))}
-        </div>
-      ))}
+    <div className="crossword-grid-wrapper">
+      {/* Hidden input for mobile keyboard */}
+      <input
+        ref={hiddenInputRef}
+        type="text"
+        inputMode="text"
+        autoCapitalize="characters"
+        autoComplete="off"
+        autoCorrect="off"
+        className="crossword-hidden-input"
+        onKeyDown={handleKeyDown}
+        onInput={handleInput}
+        aria-label="Crossword input"
+      />
+
+      <div className="crossword-grid">
+        {grid.map((row, r) =>
+          row.map((cell, c) => {
+            const key = `${r},${c}`;
+            const isActive = activeCell?.row === r && activeCell?.col === c;
+            const isHighlighted = highlightedCells.has(key);
+            const isRevealed = revealedCells.has(key);
+            const checkState = checkedCells.has(key)
+              ? checkedCells.get(key)
+                ? 'correct'
+                : 'incorrect'
+              : null;
+
+            return (
+              <CrosswordCell
+                key={key}
+                row={r}
+                col={c}
+                letter={userGrid[r][c]}
+                solution={cell.solution}
+                clueNumber={cell.clueNumber}
+                isActive={isActive}
+                isHighlighted={isHighlighted}
+                isRevealed={isRevealed}
+                checkState={checkState}
+                onClick={handleCellClick}
+              />
+            );
+          })
+        )}
+      </div>
     </div>
   );
 }

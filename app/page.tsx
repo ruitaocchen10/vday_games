@@ -40,7 +40,7 @@ export default function Home() {
       <header className="masthead fade-in fade-in-1">
         <hr className="masthead__rule-top" />
         <hr className="masthead__rule-thin" />
-        <p className="masthead__date">Friday, February 14, 2025</p>
+        <p className="masthead__date">Friday, February 14, 2026</p>
         <h1 className="masthead__title">
           The Jasmine <span className="heart">♥</span> Ruitao Times
         </h1>
@@ -333,8 +333,9 @@ export default function Home() {
         <div className="love-letter__envelope">💌</div>
         <h2 className="love-letter__heading">You unlocked a secret message!</h2>
         <p className="love-letter__body">
-          [Write your personal love letter here. This will only appear after she
-          completes all three games. Make it count. ♥]
+          Hiiiii Jasmine! I hope you liked this and had a bit of fun. Thanks for
+          making me so happy - I'm really blessed to be with you and I hope I
+          make you as happy as you make me. I love u so much ♥
         </p>
         <hr className="love-letter__rule" />
       </div>

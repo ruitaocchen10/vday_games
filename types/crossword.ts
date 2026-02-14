@@ -1,38 +1,25 @@
-// Direction for clues
-export type Direction = "across" | "down";
+export type Direction = 'across' | 'down';
 
-// Game status
-export type GameStatus = "playing" | "won";
-
-// Individual cell in the grid
-export interface Cell {
-  letter: string | null; // User's input
-  correctLetter: string | null; // The correct answer (null for black squares)
-  isBlack: boolean; // Is this a black square?
-  number?: number; // Clue number (if this cell starts a word)
-}
-
-// Grid is 2D array of cells
-export type Grid = Cell[][];
-
-// Clue definition
 export interface Clue {
   number: number;
   direction: Direction;
   clue: string;
-  answer: string;
-  row: number; // Starting position
-  col: number;
+  answer: string;       // uppercase
+  row: number;          // 0-indexed start position in grid
+  col: number;          // 0-indexed start position in grid
+  length: number;
 }
 
-// Active cell position
-export interface ActiveCell {
+export interface CellPosition {
   row: number;
   col: number;
 }
 
-// Saved game state for persistence
-export interface CrosswordGameState {
-  userGrid: Grid;
-  gameStatus: GameStatus;
+export interface CellData {
+  solution: string | null;  // null = black square
+  clueNumber?: number;      // displayed in top-left if present
+  acrossClueNum?: number;   // which across clue this cell belongs to
+  downClueNum?: number;     // which down clue this cell belongs to
 }
+
+export type GameStatus = 'playing' | 'complete';

@@ -1,42 +1,65 @@
-import type { Cell } from "@/types/crossword";
-
 interface CrosswordCellProps {
-  cell: Cell;
   row: number;
   col: number;
+  letter: string | null;
+  solution: string | null;
+  clueNumber?: number;
   isActive: boolean;
   isHighlighted: boolean;
+  isRevealed: boolean;
+  checkState?: "correct" | "incorrect" | null;
   onClick: (row: number, col: number) => void;
 }
 
 export function CrosswordCell({
-  cell,
   row,
   col,
+  letter,
+  solution,
+  clueNumber,
   isActive,
   isHighlighted,
+  isRevealed,
+  checkState,
   onClick,
 }: CrosswordCellProps) {
+  const isBlack = solution === null;
+
   const handleClick = () => {
-    onClick(row, col);
+    if (!isBlack) {
+      onClick(row, col);
+    }
   };
 
-  if (cell.isBlack) {
-    return <div className="crossword-cell crossword-cell--black" />;
+  let cellClass = "crossword-cell";
+  if (isBlack) {
+    cellClass += " crossword-cell--black";
+  }
+  if (isActive && !isBlack) {
+    cellClass += " crossword-cell--active";
+  }
+  if (isHighlighted && !isBlack && !isActive) {
+    cellClass += " crossword-cell--highlighted";
   }
 
-  const classes = [
-    "crossword-cell",
-    isActive && "crossword-cell--active",
-    isHighlighted && "crossword-cell--highlighted",
-  ]
-    .filter(Boolean)
-    .join(" ");
+  let letterClass = "crossword-cell__letter";
+  if (isRevealed) {
+    letterClass += " crossword-cell__letter--revealed";
+  }
+  if (checkState === "incorrect") {
+    letterClass += " crossword-cell__letter--incorrect";
+  }
 
   return (
-    <div className={classes} onClick={handleClick}>
-      {cell.number && <span className="crossword-cell__number">{cell.number}</span>}
-      <span className="crossword-cell__letter">{cell.letter || ""}</span>
+    <div className={cellClass} onClick={handleClick}>
+      {!isBlack && (
+        <>
+          {clueNumber && (
+            <span className="crossword-cell__number">{clueNumber}</span>
+          )}
+          {letter && <span className={letterClass}>{letter}</span>}
+        </>
+      )}
     </div>
   );
 }
