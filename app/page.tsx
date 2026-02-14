@@ -1,65 +1,350 @@
-import Image from "next/image";
+"use client";
+
+import { useEffect, useState } from "react";
+
+type Completions = {
+  wordle: boolean;
+  connections: boolean;
+  crossword: boolean;
+};
 
 export default function Home() {
+  const [completions, setCompletions] = useState<Completions>({
+    wordle: false,
+    connections: false,
+    crossword: false,
+  });
+  const [loveletterRevealed, setLoveletterRevealed] = useState(false);
+
+  useEffect(() => {
+    const updated: Completions = {
+      wordle: localStorage.getItem("game_wordle_complete") === "true",
+      connections: localStorage.getItem("game_connections_complete") === "true",
+      crossword: localStorage.getItem("game_crossword_complete") === "true",
+    };
+    setCompletions(updated);
+
+    const allComplete =
+      updated.wordle && updated.connections && updated.crossword;
+    if (allComplete) {
+      const timer = setTimeout(() => setLoveletterRevealed(true), 600);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  const completedCount = Object.values(completions).filter(Boolean).length;
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="page">
+      {/* MASTHEAD */}
+      <header className="masthead fade-in fade-in-1">
+        <hr className="masthead__rule-top" />
+        <hr className="masthead__rule-thin" />
+        <p className="masthead__date">Friday, February 14, 2025</p>
+        <h1 className="masthead__title">
+          The Jasmine <span className="heart">♥</span> Ruitao Times
+        </h1>
+        <p className="masthead__tagline">Muah</p>
+        <hr className="masthead__rule-bottom-thick" />
+        <hr className="masthead__rule-bottom-thin" />
+      </header>
+
+      {/* EDITION BANNER */}
+      <div className="edition-banner fade-in fade-in-2">
+        <p className="edition-banner__label">Special Edition</p>
+        <p className="edition-banner__subtitle">Valentine&apos;s Day Games</p>
+      </div>
+
+      {/* GAME CARDS */}
+      <div className="games">
+        {/* WORDLE */}
+        <a
+          href="./wordle/"
+          className="game-card fade-in fade-in-3"
+          data-game="wordle"
+        >
+          <svg
+            className={`game-card__check${completions.wordle ? " completed" : ""}`}
+            viewBox="0 0 22 22"
+            fill="none"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            <circle cx="11" cy="11" r="10" fill="#C1272D" />
+            <path
+              d="M7 11.5L10 14.5L15.5 8.5"
+              stroke="white"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          </svg>
+          <div className="game-card__icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="4" width="11" height="11" rx="2" fill="#6AAA64" />
+              <rect
+                x="18.5"
+                y="4"
+                width="11"
+                height="11"
+                rx="2"
+                fill="#C9B458"
+              />
+              <rect x="33" y="4" width="11" height="11" rx="2" fill="#787C7E" />
+              <rect
+                x="4"
+                y="18.5"
+                width="11"
+                height="11"
+                rx="2"
+                fill="#787C7E"
+              />
+              <rect
+                x="18.5"
+                y="18.5"
+                width="11"
+                height="11"
+                rx="2"
+                fill="#6AAA64"
+              />
+              <rect
+                x="33"
+                y="18.5"
+                width="11"
+                height="11"
+                rx="2"
+                fill="#C9B458"
+              />
+              <rect
+                x="4"
+                y="33"
+                width="11"
+                height="11"
+                rx="2"
+                fill="var(--color-rule-light)"
+              />
+              <rect
+                x="18.5"
+                y="33"
+                width="11"
+                height="11"
+                rx="2"
+                fill="var(--color-rule-light)"
+              />
+              <rect
+                x="33"
+                y="33"
+                width="11"
+                height="11"
+                rx="2"
+                fill="var(--color-rule-light)"
+              />
+            </svg>
+          </div>
+          <div className="game-card__content">
+            <h2 className="game-card__title">Wordle</h2>
+            <p className="game-card__desc">Guess our word in 6 tries</p>
+          </div>
+        </a>
+
+        {/* CONNECTIONS */}
+        <a
+          href="./connections/"
+          className="game-card fade-in fade-in-4"
+          data-game="connections"
+        >
+          <svg
+            className={`game-card__check${completions.connections ? " completed" : ""}`}
+            viewBox="0 0 22 22"
+            fill="none"
           >
-            Documentation
-          </a>
+            <circle cx="11" cy="11" r="10" fill="#C1272D" />
+            <path
+              d="M7 11.5L10 14.5L15.5 8.5"
+              stroke="white"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <div className="game-card__icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="2" y="2" width="20" height="20" rx="3" fill="#F9DF6D" />
+              <rect x="26" y="2" width="20" height="20" rx="3" fill="#A0C35A" />
+              <rect x="2" y="26" width="20" height="20" rx="3" fill="#B0C4EF" />
+              <rect
+                x="26"
+                y="26"
+                width="20"
+                height="20"
+                rx="3"
+                fill="#BA81C5"
+              />
+            </svg>
+          </div>
+          <div className="game-card__content">
+            <h2 className="game-card__title">Connections</h2>
+            <p className="game-card__desc">Find the four that go together</p>
+          </div>
+        </a>
+
+        {/* CROSSWORD */}
+        <a
+          href="./crossword/"
+          className="game-card fade-in fade-in-5"
+          data-game="crossword"
+        >
+          <svg
+            className={`game-card__check${completions.crossword ? " completed" : ""}`}
+            viewBox="0 0 22 22"
+            fill="none"
+          >
+            <circle cx="11" cy="11" r="10" fill="#C1272D" />
+            <path
+              d="M7 11.5L10 14.5L15.5 8.5"
+              stroke="white"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <div className="game-card__icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect
+                x="2"
+                y="2"
+                width="13"
+                height="13"
+                rx="1"
+                stroke="var(--color-charcoal)"
+                strokeWidth="1.5"
+                fill="white"
+              />
+              <rect
+                x="17.5"
+                y="2"
+                width="13"
+                height="13"
+                rx="1"
+                stroke="var(--color-charcoal)"
+                strokeWidth="1.5"
+                fill="white"
+              />
+              <rect
+                x="33"
+                y="2"
+                width="13"
+                height="13"
+                rx="1"
+                fill="var(--color-charcoal)"
+              />
+              <rect
+                x="2"
+                y="17.5"
+                width="13"
+                height="13"
+                rx="1"
+                fill="var(--color-charcoal)"
+              />
+              <rect
+                x="17.5"
+                y="17.5"
+                width="13"
+                height="13"
+                rx="1"
+                stroke="var(--color-charcoal)"
+                strokeWidth="1.5"
+                fill="white"
+              />
+              <rect
+                x="33"
+                y="17.5"
+                width="13"
+                height="13"
+                rx="1"
+                stroke="var(--color-charcoal)"
+                strokeWidth="1.5"
+                fill="white"
+              />
+              <rect
+                x="2"
+                y="33"
+                width="13"
+                height="13"
+                rx="1"
+                stroke="var(--color-charcoal)"
+                strokeWidth="1.5"
+                fill="white"
+              />
+              <rect
+                x="17.5"
+                y="33"
+                width="13"
+                height="13"
+                rx="1"
+                stroke="var(--color-charcoal)"
+                strokeWidth="1.5"
+                fill="white"
+              />
+              <rect
+                x="33"
+                y="33"
+                width="13"
+                height="13"
+                rx="1"
+                fill="var(--color-charcoal)"
+              />
+            </svg>
+          </div>
+          <div className="game-card__content">
+            <h2 className="game-card__title">Crossword</h2>
+            <p className="game-card__desc">How well do you know us?</p>
+          </div>
+        </a>
+      </div>
+
+      {/* PROGRESS TRACKER */}
+      <div className="progress fade-in fade-in-5">
+        <div className="progress__hearts">
+          <span
+            className={`progress__heart${completions.wordle ? " filled" : ""}`}
+            data-heart="wordle"
+          >
+            ♥
+          </span>
+          <span
+            className={`progress__heart${completions.connections ? " filled" : ""}`}
+            data-heart="connections"
+          >
+            ♥
+          </span>
+          <span
+            className={`progress__heart${completions.crossword ? " filled" : ""}`}
+            data-heart="crossword"
+          >
+            ♥
+          </span>
         </div>
-      </main>
+        <p className="progress__text">
+          <span>{completedCount}</span> of 3 completed
+        </p>
+      </div>
+
+      {/* LOVE LETTER (hidden until all games complete) */}
+      <div className={`love-letter${loveletterRevealed ? " revealed" : ""}`}>
+        <div className="love-letter__envelope">💌</div>
+        <h2 className="love-letter__heading">You unlocked a secret message!</h2>
+        <p className="love-letter__body">
+          [Write your personal love letter here. This will only appear after she
+          completes all three games. Make it count. ♥]
+        </p>
+        <hr className="love-letter__rule" />
+      </div>
+
+      {/* FOOTER */}
+      <footer className="footer">
+        <p className="footer__text">
+          Made with <span className="heart-small">♥</span> by [Your Name]
+        </p>
+      </footer>
     </div>
   );
 }
