@@ -1,0 +1,284 @@
+/* ========== CONNECTIONS PAGE LAYOUT ========== */
+.connections-page {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.connections-header {
+  text-align: center;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-rule-light);
+  margin-bottom: 1.5rem;
+}
+
+.connections-title {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 700;
+  font-size: 2rem;
+  color: var(--color-charcoal);
+  margin-bottom: 0.25rem;
+}
+
+.connections-subtitle {
+  font-family: var(--font-sans), -apple-system, sans-serif;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* ========== CONNECTIONS BOARD ========== */
+.connections-board {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ========== SOLVED GROUPS ========== */
+.solved-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.solved-group {
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  text-align: center;
+  animation: slideDown 0.4s ease-out;
+}
+
+.solved-group__category {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.solved-group__words {
+  font-family: var(--font-sans), -apple-system, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* NYT Difficulty Colors */
+.solved-group--easy {
+  background: #F9DF6D;
+  color: var(--color-charcoal);
+}
+
+.solved-group--medium {
+  background: #A0C35A;
+  color: white;
+}
+
+.solved-group--hard {
+  background: #B0C4EF;
+  color: var(--color-charcoal);
+}
+
+.solved-group--tricky {
+  background: #BA81C5;
+  color: white;
+}
+
+/* ========== WORD GRID ========== */
+.connections-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.connections-tile {
+  aspect-ratio: 1.4 / 1;
+  border-radius: 8px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.connections-tile--available {
+  background: #EFEFE6;
+  color: var(--color-charcoal);
+}
+
+.connections-tile--available:hover {
+  background: #E0E0D8;
+  transform: translateY(-2px);
+}
+
+.connections-tile--selected {
+  background: var(--color-charcoal);
+  color: white;
+  border-color: var(--color-charcoal);
+  transform: translateY(-2px);
+}
+
+.connections-tile--solved {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ========== CONTROLS ========== */
+.connections-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.mistakes-tracker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mistakes-label {
+  font-family: var(--font-sans), -apple-system, sans-serif;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.mistakes-dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mistake-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-rule-light);
+  transition: background 0.2s ease;
+}
+
+.mistake-dot--filled {
+  background: var(--color-charcoal);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.control-button {
+  font-family: var(--font-sans), -apple-system, sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 24px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.control-button--primary {
+  background: var(--color-charcoal);
+  color: white;
+}
+
+.control-button--primary:hover:not(:disabled) {
+  background: var(--color-text);
+  transform: scale(1.05);
+}
+
+.control-button--secondary {
+  background: white;
+  color: var(--color-charcoal);
+  border: 2px solid var(--color-charcoal);
+}
+
+.control-button--secondary:hover:not(:disabled) {
+  background: var(--color-charcoal);
+  color: white;
+}
+
+.control-button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ========== TOAST/FEEDBACK ========== */
+.connections-toast {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-charcoal);
+  color: white;
+  padding: 0.875rem 1.5rem;
+  border-radius: 6px;
+  font-family: var(--font-sans), -apple-system, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  animation: toastSlideIn 0.3s ease;
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    transform: translateX(-50%) translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 640px) {
+  .connections-grid {
+    gap: 0.4rem;
+  }
+
+  .connections-tile {
+    font-size: 0.75rem;
+    padding: 0.25rem;
+  }
+
+  .action-buttons {
+    flex-wrap: wrap;
+  }
+
+  .control-button {
+    flex: 1;
+    min-width: 100px;
+  }
+}

@@ -1,0 +1,293 @@
+/* ========== WORDLE PAGE LAYOUT ========== */
+.wordle-page {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.back-to-home {
+  display: inline-block;
+  font-family: var(--font-sans), -apple-system, sans-serif;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  margin-bottom: 1rem;
+  transition: color 0.2s ease;
+}
+
+.back-to-home:hover {
+  color: var(--color-red);
+}
+
+.wordle-header {
+  text-align: center;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-rule-light);
+  margin-bottom: 1.5rem;
+}
+
+.wordle-title {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 700;
+  font-size: 2rem;
+  color: var(--color-charcoal);
+  margin-bottom: 0.25rem;
+}
+
+.wordle-subtitle {
+  font-family: var(--font-sans), -apple-system, sans-serif;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* ========== WORDLE BOARD ========== */
+.wordle-board {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 2rem;
+  padding: 0 0.5rem;
+}
+
+.wordle-row {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+
+.wordle-row--shake {
+  animation: shake 0.6s;
+}
+
+/* ========== TILES ========== */
+.tile {
+  width: 62px;
+  height: 62px;
+  border: 2px solid var(--color-rule-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  background: white;
+  perspective: 1000px;
+  user-select: none;
+}
+
+/* Tile States */
+.tile--empty {
+  border-color: var(--color-rule-light);
+  background: white;
+}
+
+.tile--tbd {
+  border-color: var(--color-text);
+  background: white;
+  animation: tilePopIn 0.1s;
+}
+
+.tile--correct {
+  background: #6AAA64;
+  border-color: #6AAA64;
+  color: white;
+}
+
+.tile--present {
+  background: #C9B458;
+  border-color: #C9B458;
+  color: white;
+}
+
+.tile--absent {
+  background: #787C7E;
+  border-color: #787C7E;
+  color: white;
+}
+
+/* Flip Animation */
+.tile--flip {
+  animation: flip 0.5s ease-in-out;
+  animation-fill-mode: forwards;
+}
+
+/* Bounce Animation for Winning Row */
+.tile--bounce {
+  animation: flip 0.5s ease-in-out, bounce 0.5s ease-in-out 0.5s;
+  animation-fill-mode: forwards;
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes tilePopIn {
+  0% {
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes flip {
+  0% {
+    transform: rotateX(0);
+  }
+  50% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-8px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(8px);
+  }
+}
+
+/* ========== KEYBOARD ========== */
+.wordle-keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.keyboard-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.key {
+  font-family: var(--font-sans), -apple-system, sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  background: #D3D6DA;
+  color: var(--color-charcoal);
+  border: none;
+  border-radius: 4px;
+  padding: 0.875rem 0;
+  min-width: 32px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  user-select: none;
+}
+
+.key:hover {
+  opacity: 0.8;
+}
+
+.key:active {
+  transform: scale(0.95);
+}
+
+.key--wide {
+  min-width: 52px;
+  font-size: 0.7rem;
+}
+
+/* Key States */
+.key--correct {
+  background: #6AAA64;
+  color: white;
+}
+
+.key--present {
+  background: #C9B458;
+  color: white;
+}
+
+.key--absent {
+  background: #787C7E;
+  color: white;
+}
+
+/* ========== TOAST NOTIFICATIONS ========== */
+.toast {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-charcoal);
+  color: white;
+  padding: 0.875rem 1.5rem;
+  border-radius: 6px;
+  font-family: var(--font-sans), -apple-system, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  animation: toastSlideIn 0.3s ease;
+}
+
+.toast--exit {
+  animation: toastSlideOut 0.3s ease;
+}
+
+@keyframes toastSlideIn {
+  from {
+    transform: translateX(-50%) translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-50%) translateY(-20px);
+    opacity: 0;
+  }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+  .tile {
+    width: 56px;
+    height: 56px;
+    font-size: 1.75rem;
+  }
+
+  .key {
+    min-width: 28px;
+    padding: 0.75rem 0;
+    font-size: 0.7rem;
+  }
+
+  .key--wide {
+    min-width: 48px;
+  }
+}

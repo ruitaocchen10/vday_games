@@ -342,7 +342,7 @@ export default function Home() {
       {/* FOOTER */}
       <footer className="footer">
         <p className="footer__text">
-          Made with <span className="heart-small">♥</span> by [Your Name]
+          Made with <span className="heart-small">♥</span> by Ruitao
         </p>
       </footer>
     </div>
